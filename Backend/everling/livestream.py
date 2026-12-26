@@ -109,14 +109,18 @@ class StreamManager:
         url = f"http://127.0.0.1:{self.gateway_port}/?stream=1" + (f"&key={rkey}" if rkey else "")
         display = ":99"
         env = {**os.environ, "DISPLAY": display}
+        log_path = self.root / "livestream.log"
+        log_file = log_path.open("a", encoding="utf-8", buffering=1)
         xvfb = subprocess.Popen([bins["xvfb"], display, "-screen", "0", "1280x720x24", "-nolisten", "tcp"],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                stdout=log_file, stderr=log_file)
+        time.sleep(1.0)
         browser = subprocess.Popen([
-            bins["browser"], "--no-sandbox", "--disable-dev-shm-usage",
+            bins["browser"], "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu-sandbox",
+            "--no-first-run", "--user-data-dir=/tmp/everling-stream-profile",
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl",
             "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required",
-            "--window-size=1280,720", "--kiosk", f"--app={url}",
-        ], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            "--window-size=1280,720", "--window-position=0,0", "--kiosk", f"--app={url}",
+        ], env=env, stdout=log_file, stderr=log_file)
         ffmpeg = subprocess.Popen([
             bins["ffmpeg"], "-y",
             "-f", "x11grab", "-video_size", "1280x720", "-framerate", "30", "-i", display,
@@ -125,7 +129,7 @@ class StreamManager:
             "-bufsize", "5000k", "-pix_fmt", "yuv420p", "-g", "60",
             "-c:a", "aac", "-b:a", "128k", "-f", "flv",
             f"rtmp://a.rtmp.youtube.com/live2/{yt_key}",
-        ], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ], env=env, stdout=log_file, stderr=log_file)
         self._procs = [xvfb, browser, ffmpeg]
         self.started_at = int(time.time())
         self.last_error = ""
