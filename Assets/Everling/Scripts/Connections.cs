@@ -65,7 +65,11 @@ public partial class EverlingView
                 incoming="{\"version\":1,\"state\":"+json+"}";
                 online=true;
             }catch(Exception){online=false;bootError="Remote disconnected. Retrying...";}
+#if UNITY_WEBGL && !UNITY_EDITOR
+            await Awaitable.WaitForSecondsAsync(1f, stop.Token);
+#else
             await Task.Delay(1000);
+#endif
         }
     }
 
