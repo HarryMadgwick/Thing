@@ -24,7 +24,8 @@ def accessible(s,key):
     return key in BASE_NODES or (key in NODES and s.family.rooms >= (2 if key=="games" else 1))
 
 
-PLACES = dict(build_oven="kitchen",bake="kitchen",swim="pond",swing="shore",stargaze="bluff",bridge="pond",fish="pier",roll_snow="clearing",snowman="clearing",draw_map="studio",reclaim="mural",extend="mural",make_bed="nest",incubate="nest",sew="hearth",watch_rain="kitchen",sail="pier",plant_berries="garden",pick_berries="garden",shop="path",hang_chimes="cottage",plant="garden",water="garden",harvest="garden",gather="grove",build="cottage",
+PLACES = dict(build_oven="kitchen",bake="kitchen",swim="pond",swing="beach",make_farm="lagoon",sow="lagoon",reap="lagoon",
+              build_mill="trail",mill="trail",catch_flies="grove",release="grove",fly_kite="ridge",stargaze="bluff",bridge="pond",fish="pier",roll_snow="clearing",snowman="clearing",draw_map="studio",reclaim="mural",extend="mural",make_bed="nest",incubate="nest",sew="hearth",watch_rain="kitchen",sail="pier",plant_berries="garden",pick_berries="garden",shop="path",hang_chimes="cottage",plant="garden",water="garden",harvest="garden",gather="grove",build="cottage",
               paint="pond",compose="grove",write="studio",eat="kitchen", drink="pond", sleep="bedroom", rest="grove",
               imagine="shore", sing="grove", play="clearing")
 

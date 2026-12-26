@@ -83,7 +83,7 @@ class Gateway:
         if path=="/v1/paired" and scope["method"]=="GET":
             from starlette.responses import JSONResponse
             return await JSONResponse({"service":"everling","version":1})(scope,receive,send)
-        if path not in {"/v1/state","/v1/mind","/v1/chat","/v1/visit","/v1/gallery","/v1/dashboard","/v1/history"} and not path.startswith("/v1/gallery/"):
+        if path not in {"/v1/state","/v1/mind","/v1/chat","/v1/visit","/v1/gallery","/v1/dashboard","/v1/history","/v1/livestream"} and not path.startswith("/v1/gallery/"):
             return await Response(status_code=403)(scope,receive,send)
         headers.pop(b"authorization",None)
         headers.pop(b"origin",None)

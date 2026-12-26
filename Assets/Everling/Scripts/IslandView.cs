@@ -12,7 +12,8 @@ public partial class EverlingView
     [Serializable] public class Island {
         public int day,minute,growth,moisture,seeds,wood,food,harvests,completed;
         public string season,weather,last_change,title,medium;
-        public bool bench,blanket,oven;
+        public bool bench,blanket,oven,farm,mill,windy;
+        public int field_growth,harvest_rounds,wheat,flour,flights,jar,releases;
         public int berries,berry_picks,voyages,bridges,snowballs,snowmen,fish,loaves,swims,swings,stargazed;
         public long charted,greeted;
         public string[] markers;

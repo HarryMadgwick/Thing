@@ -6,6 +6,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, ConfigDict, field_validator, Field
 from typing import Literal
 from .economy import Gift, budget
+from .livestream import StreamCommand, StreamManager
 from .advice import interpret, decide
 from .wishes import clean_board
 from .dialogue import Message, Selection, learn, respond, inspiration
@@ -49,6 +50,7 @@ def create(path, interval=1, offline_limit=0, hatch_grace=0):
     if root.name=="saves":
         root=root.parent
     last_backup = 0.0
+    stream_mgr = StreamManager(root)
 
     async def run():
         try:
@@ -97,9 +99,11 @@ def create(path, interval=1, offline_limit=0, hatch_grace=0):
                 await asyncio.to_thread(backup,Path(path),dest)
         store = Store(path, offline_limit)
         clock = asyncio.create_task(run())
+        stream_mgr.resume_if_enabled()
         try:
             yield
         finally:
+            await stream_mgr.stop()
             clock.cancel()
             with suppress(asyncio.CancelledError):
                 await clock
@@ -134,6 +138,24 @@ def create(path, interval=1, offline_limit=0, hatch_grace=0):
         return Response(web_page(),media_type="text/html",headers={
             "Content-Security-Policy":"default-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
             "Cache-Control":"no-store"})
+
+    @app.get("/v1/livestream")
+    async def livestream_status():
+        return stream_mgr.status()
+
+    @app.post("/v1/livestream")
+    async def livestream_control(cmd: StreamCommand):
+        try:
+            if cmd.action == "save_key":
+                stream_mgr.save_key(cmd.key)
+                return stream_mgr.status()
+            if cmd.action == "start":
+                return await stream_mgr.start(cmd.key)
+            return await stream_mgr.stop()
+        except ValueError as exc:
+            raise HTTPException(422, str(exc))
+        except RuntimeError as exc:
+            raise HTTPException(409, str(exc))
 
     @app.get("/v1/state")
     async def snapshot():

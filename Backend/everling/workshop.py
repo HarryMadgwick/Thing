@@ -58,7 +58,7 @@ START = {"bench":(-1.54,2.18,"cottage"),"desk":(.61,6,"studio"),
          "piano":(.32,8.32,"studio"),"bed":(-5.88,7.76,"bedroom")}
 RADII = {"bench":.71,"desk":1.14,"piano":.92,"bed":1.74,"lantern":.36,"flowerpot":.36}
 INDOOR = {"hall","hearth","kitchen","bedroom","studio","mural"}
-FIXED = [(-6.05,-1.25,1.35),(-6.65,-5.45,1.05),(-4.8,-5.35,1.05),(4.48,-1.4,1.75),(-4.5,-1.25,1.6),(-6.7,5,1.35),(-1.1,9,.9),
+FIXED = [(6.0,-4.05,1.49),(-8,-2.95,.72),(1,-10,.75),(-6.05,-1.25,1.35),(-6.65,-5.45,1.05),(-4.8,-5.35,1.05),(4.48,-1.4,1.75),(-4.5,-1.25,1.6),(-6.7,5,1.35),(-1.1,9,.9),
          (-4.5,8.9,.5),(-7.5,2.6,1.3),(-6,-8.8,1.45),(8,4,.9),
          *((t["x"],t["z"],.68) for t in WORLD["trees"])]
 FIXED += [(x,z,.68) for x,z in [(-10,4),(-11.4,-.6),(-9.8,-2.2),(-7.9,-7.5),(-8.96,8.45),
@@ -283,7 +283,7 @@ def reflect(s):
     if w.cargo: s.home.project=f"Find a new home for my {w.cargo}"
     if s.seq<w.next_note: return
     options=[
-        (w.moves,"furniture"), (s.home.visits.get("cottage",0),"chimes"), (w.earth,"water"), (w.pending or w.parts,"windows"),
+        (s.island.windy and s.island.day>=3,"kite"),(w.moves,"furniture"), (s.home.visits.get("cottage",0),"chimes"), (w.earth,"water"), (w.pending or w.parts,"windows"),
         (s.island.weather=="Rain","rain"), (s.home.mural,"art"),
         (s.needs["loneliness"]>60 or s.island.day>=4,"friend"), (s.island.harvests,"fruit"),
         (s.home.visits.get("shore",0),"boat"), (s.home.preferred,"map"),

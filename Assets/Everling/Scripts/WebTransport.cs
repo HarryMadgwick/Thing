@@ -37,14 +37,27 @@ public partial class EverlingView
         return new ApiResponse{status=(int)req.responseCode,bytes=req.downloadHandler?.data};
     }
 
+    bool streamMode;
+
     void InitWebClient(){
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-everlingStream")>=0)streamMode=true;
         if(string.IsNullOrEmpty(endpointOverride)){
             var u=new Uri(Application.absoluteURL);
             endpointOverride=u.GetLeftPart(UriPartial.Authority)+"/v1/";
+            var q=u.Query.TrimStart('?').Split('&');
+            foreach(var part in q){
+                var kv=part.Split('=');
+                if(kv.Length==2 && kv[0]=="stream" && kv[1]=="1")streamMode=true;
+                if(kv.Length==2 && kv[0]=="key")pairedKey=Uri.UnescapeDataString(kv[1]);
+            }
         }
         if(string.IsNullOrEmpty(pairedKey))
             pairedKey=PlayerPrefs.GetString("EverlingWebKey","");
         keyInput=pairedKey;
+        if(streamMode && rig){
+            rig.hidden=true;
+            rig.mode=MeadowCamera.Mode.Cinema;
+        }
     }
 
     void DrawWebAuth(){
@@ -72,7 +85,13 @@ public partial class EverlingView
         return new ApiResponse{status=(int)r.StatusCode,bytes=await r.Content.ReadAsByteArrayAsync()};
     }
 
-    void InitWebClient(){}
+    bool streamMode;
+    void InitWebClient(){
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-everlingStream")>=0){
+            streamMode=true;
+            if(rig){rig.hidden=true;rig.mode=MeadowCamera.Mode.Cinema;}
+        }
+    }
     void DrawWebAuth(){}
 #endif
 }

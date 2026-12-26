@@ -155,7 +155,7 @@ public partial class EverlingView : MonoBehaviour
 
     void OnGUI()
     {
-        if (!rig || rig.hidden) return;
+        if (!rig || rig.hidden || streamMode) return;
         if(!amber)MakeTheme();
         var original=GUI.skin;
         GUI.skin=amber;

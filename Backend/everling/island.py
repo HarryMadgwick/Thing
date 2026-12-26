@@ -10,7 +10,22 @@ WEATHER = ("Clear","Cloudy","Rain","Clear","Mist","Clear","Cloudy")
 PROJECTS = ("paint","compose","write")
 
 
+CROPS = ("Wheat", "Tomatoes", "Pumpkins", "Sunflowers", "Sweetcorn", "Peas")
+
+
 class Island(BaseModel):
+    farm: bool = False
+    mill: bool = False
+    field_growth: int = Field(0,ge=0,le=100)
+    harvest_rounds: int = Field(0,ge=0)
+    wheat: int = Field(0,ge=0,le=12)
+    flour: int = Field(1,ge=0,le=12)  # One starter portion for the first loaf.
+    windy: bool = False
+    flights: int = 0
+    last_flight: int = 0
+    jar: int = Field(0,ge=0,le=5)
+    releases: int = 0
+    last_release: int = 0
     bridges: int = Field(0,ge=0)
     last_bridge: int = 0
     snowballs: int = Field(0,ge=0,le=3)
@@ -74,6 +89,12 @@ def advance(s):
         w.weather = WEATHER[(s.seed+elapsed//240)%len(WEATHER)]
         if w.season=="Winter" and w.weather in ("Rain","Cloudy"):w.weather="Snow"
         if w.season!="Winter":w.snowballs=w.snowmen=0
+    w.windy=w.weather in ("Clear","Cloudy") and (s.seed+elapsed//240)%3!=0
+    if 0<w.field_growth<100 and s.seq%(2 if w.weather=="Rain" else 8 if w.season=="Winter" else 4)==0:
+        w.field_growth+=1
+    # Never trap the lights overnight, even during a long journey.
+    if w.jar and (w.minute>=1200 or w.minute<990):
+        release_lights(s)
     from .homestead import record
     board=s.home.workshop
     if "windows" not in board.fulfilled:
@@ -98,6 +119,15 @@ def advance(s):
             w.growth += 1
 
 
+def release_lights(s):
+    from .homestead import record
+    w=s.island
+    w.jar=0
+    w.releases+=1
+    w.last_release=s.seq
+    record(s,"I opened my jar and watched five fireflies drift into the evening.",fulfills="fireflies")
+
+
 def opportunities(s):
     w = s.island
     scores = {}
@@ -108,14 +138,29 @@ def opportunities(s):
         scores["snowman" if w.snowballs==3 else "roll_snow"]=63
     if "fishing" in s.purse.owned:
         scores["fish"]=58 if not w.fish else min(53,(s.seq-w.last_fish)/18)
+    if not w.farm or not w.mill:
+        station="make_farm" if not w.farm else "build_mill"
+        priority=57 if s.seq>1600 else 27
+        if w.wood>=2: scores[station]=priority
+        else: scores["gather"]=max(scores.get("gather",0),priority)
+    if w.farm and w.field_growth in (0,100):
+        scores["reap" if w.field_growth else "sow"]=58 if w.harvest_rounds<2 else 49
+    if w.mill and w.wheat and w.flour<12:
+        scores["mill"]=57 if not w.flour else 35
+    if w.jar and 1110<=w.minute<1200:
+        scores["release"]=85
+    elif not w.jar and 990<=w.minute<1080 and w.season!="Winter" and w.weather!="Rain":
+        scores["catch_flies"]=68 if s.seq-w.last_release>900 or not w.releases else 0
+    if "kite" in s.purse.owned and w.windy:
+        scores["fly_kite"]=61 if not w.flights else min(49,(s.seq-w.last_flight)/31)
     if not w.oven:
-        if w.wood>=3: scores["build_oven"]=45
-        else: scores.setdefault("gather",30)
-    else:
-        scores["bake"]=(51 if not w.loaves else min(40,(s.seq-w.last_bake)/38))+(5 if w.food<5 else 0)
-    if w.weather!="Snow":
-        scores["swim"]=48 if not w.swims else min(38,(s.seq-w.last_swim)/40)
-    scores["swing"]=48 if not w.swings else min(38,(s.seq-w.last_swing)/40)
+        if w.wood>=3: scores["build_oven"]=61 if w.mill else 45
+        else: scores["gather"]=max(scores.get("gather",0),60 if w.mill else 30)
+    elif w.flour:
+        scores["bake"]=(60 if w.loaves<2 else min(49,(s.seq-w.last_bake)/38))+(5 if w.food<5 else 0)
+    if w.weather!="Snow" and w.season!="Winter":
+        scores["swim"]=55 if not w.swims else min(48,(s.seq-w.last_swim)/40)
+    scores["swing"]=55 if not w.swings else min(48,(s.seq-w.last_swing)/40)
     if "stars" in s.purse.owned and (w.minute<360 or w.minute>=1080) and w.weather in ("Clear","Mist"):
         scores["stargaze"]=59 if not w.stargazed else min(46,(s.seq-w.last_stars)/32)
     if len(s.home.visits)>=4:
@@ -173,7 +218,38 @@ def complete(s):
         w.wood-=3
         w.oven=True
         record(s,"I built a little brick oven in the kitchen.")
-    elif a=="bake" and w.oven:
+    elif a=="make_farm" and not w.farm and w.wood>=2:
+        w.wood-=2
+        w.farm=True
+        record(s,"I laid out six raised beds near the lagoon.")
+    elif a=="sow" and w.farm and not w.field_growth:
+        w.field_growth=1
+        record(s,"I sowed "+", ".join(CROPS).lower()+" in my farm beds.")
+    elif a=="reap" and w.farm and w.field_growth==100:
+        w.field_growth=0
+        w.harvest_rounds+=1
+        w.wheat=min(12,w.wheat+2)
+        w.food=min(18,w.food+5)
+        record(s,"I saved grain for flour, picked vegetables and kept sunflower seeds for next season.")
+    elif a=="build_mill" and not w.mill and w.farm and w.wood>=2:
+        w.wood-=2
+        w.mill=True
+        record(s,"I built a little grain mill along the trail.")
+    elif a=="mill" and w.mill and w.wheat and w.flour<12:
+        w.wheat-=1
+        w.flour+=1
+        record(s,"I ground my wheat into flour.")
+    elif a=="catch_flies" and not w.jar and 990<=w.minute<1110 and w.season!="Winter":
+        w.jar=5
+        record(s,"Five fireflies! I'll open my jar at dusk.")
+    elif a=="release" and w.jar and 1110<=w.minute<1200:
+        release_lights(s)
+    elif a=="fly_kite" and "kite" in s.purse.owned:
+        w.flights+=1
+        w.last_flight=s.seq
+        record(s,"The breeze lifted my patchwork kite above the ridge!",fulfills="kite")
+    elif a=="bake" and w.oven and w.flour:
+        w.flour-=1
         w.loaves+=1
         w.last_bake=s.seq
         w.food=min(18,w.food+2)

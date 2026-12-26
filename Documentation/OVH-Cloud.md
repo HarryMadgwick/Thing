@@ -128,7 +128,23 @@ By default, `/` serves the lightweight 2D Web Companion. If you want the **full 
 
 ---
 
-## 6. Optional: Local LLM (Ollama) on OVH
+## 6. 24-Hour YouTube Livestream (Optional)
+
+You can stream your Everling's WebGL 3D view continuously to YouTube with all interactive UI hidden (`?stream=1`):
+
+1. Install `ffmpeg`, `xvfb`, and `chromium` on your OVH server:
+   ```bash
+   sudo apt update && sudo apt install -y ffmpeg xvfb chromium
+   ```
+   *(On Ubuntu, if `chromium` isn't in apt, use `sudo apt install -y chromium-browser` or Google Chrome.)*
+2. Make sure `Builds/WebGL/` is uploaded to `/opt/everling/Builds/WebGL/`.
+3. In Everling (WebGL or desktop), open **Talk & journal → Settings → YouTube 24h Livestream**, paste your YouTube stream key, and click **Start 24h stream**.
+   - The key is saved with `0600` permissions in `Data/youtube.key` on the server (never returned over the API).
+   - The backend supervises `Xvfb` + headless `chromium` (loading `http://127.0.0.1:8767/?stream=1&key=...` in Cinema camera mode with UI hidden) + `ffmpeg` streaming 1280×720@30fps to `rtmp://a.rtmp.youtube.com/live2/<key>`.
+
+---
+
+## 7. Optional: Local LLM (Ollama) on OVH
 
 Everling's deterministic dialogue and autonomous simulation work out of the box with zero GPU. If your OVH instance has enough RAM or a GPU and you want LLM-powered chat:
 

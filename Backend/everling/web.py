@@ -342,6 +342,8 @@ function renderIsland() {{
     <p><strong>Purse:</strong> ${{p.coins}} gold · <strong>Goal:</strong> ${{p.plan || p.goal}}</p>
     <p><strong>Island radius:</strong> ${{rad}}m (${{p.expansions}} expansions)</p>
     <p><strong>Pantry &amp; Skills:</strong> ${{w.seeds}} seeds · ${{w.food}} food · ${{w.wood}} wood · ${{w.loaves}} loaves · ${{w.fish}} fish · ${{w.swims}} swims · ${{w.swings}} swings · ${{w.stargazed}} stargazes</p>
+    <p><strong>Farm</strong> ${{w.farm ? w.field_growth+'% grown' : 'unbuilt'}} / ${{w.wheat}} wheat / ${{w.flour}} flour / ${{w.mill ? 'mill ready' : 'no mill'}} / ${{w.oven ? 'oven ready' : 'no oven'}}</p>
+    <p><strong>Outdoors</strong> ${{w.windy ? 'Breezy' : 'Still'}} / ${{w.flights}} kite flights / ${{w.jar}} fireflies in jar / ${{w.releases}} dusk releases</p>
     <p><strong>Latest event:</strong> ${{esc(w.last_change)}}</p>
   `;
 }}

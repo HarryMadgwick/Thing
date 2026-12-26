@@ -18,6 +18,8 @@ VERBS={
     "decorate":"hang a painting","sculpt":"shape the ground","design":"design a structure",
     "assemble":"assemble the next piece","hang_chimes":"hang the chimes","shop":"go shopping",
     "bridge":"build a bridge","fish":"go fishing","draw_map":"draw a map","snowman":"build a snowman","roll_snow":"roll a snowball",
+    "make_farm":"make a farm","sow":"sow crops","reap":"harvest crops","build_mill":"build a mill",
+    "mill":"mill wheat","catch_flies":"catch fireflies","release":"release fireflies","fly_kite":"fly a kite",
     "build_oven":"build an oven","bake":"bake bread","swim":"swim in the pond","swing":"swing by the shore","stargaze":"watch the stars",
     "sew":"sew","watch_rain":"watch the rain","sail":"go sailing",
     "plant_berries":"plant strawberries","pick_berries":"pick strawberries",
@@ -53,9 +55,15 @@ def direct(text):
     if re.fullmatch(lead+r"(?:expand (?:your |the )?(?:house|cottage)|build (?:an? )?extension|(?:extend|terraform) (?:the )?(?:shore|shoreline))",t):
         return Proposal(action="extend")
     if re.fullmatch(lead+r"play with (?:your |the )?friend",t):return Proposal(action="together")
+    if re.fullmatch(lead+r"buy (?:a |the )?(?:patchwork )?kite",t):
+        return Proposal(action="shop",item="kite")
     for action,words in (("bridge","build (?:a |another )?bridge"),("fish","(?:go fishing|fish|catch (?:a )?fish)"),
                          ("draw_map","(?:draw|make) (?:a )?map"),("roll_snow","roll (?:a )?snowballs?"),
                          ("snowman","(?:make|build) (?:a )?snowman"),
+                         ("make_farm","(?:make|start|build) (?:a )?farm"),("sow","(?:sow|plant) (?:some )?(?:crops|wheat)"),
+                         ("reap","harvest (?:the |your )?(?:crops|farm|wheat)"),("build_mill","build (?:a )?(?:grain )?mill"),
+                         ("mill","(?:grind|mill) (?:the )?wheat"),("catch_flies","catch (?:some )?fireflies(?: in a jar)?"),
+                         ("release","release (?:the )?fireflies(?: at dusk)?"),("fly_kite","fly (?:a |your |the )?kite(?: in the wind)?"),
                          ("build_oven","build (?:an? )?oven"),("bake","(?:bake|make) (?:some )?bread"),
                          ("swim","(?:go for a )?swim(?: across the pond| in the pond)?"),
                          ("swing","swing(?: from (?:the |a )?(?:tree )?branch(?: by the shore)?)?"),
@@ -220,6 +228,12 @@ def decide(s,q):
         else:reason="There's room there, and I can still reach it."
         if len(steps)>1:reason+=f" I'll shift my {steps[0].kind} first."
     elif a=="shop":
+        if q.item=="kite":
+            if "kite" in s.purse.owned:return "I already have a kite."
+            if s.purse.goal in ("","expansion"):
+                from .economy import budget
+                s.purse.goal="kite"
+                budget(s)
         if q.item=="friend":
             if "friend" in s.purse.owned:return "My friend is already here." if s.family.name else "I already have an egg to care for."
             from .economy import budget
@@ -248,8 +262,13 @@ def decide(s,q):
                     "fish":"I need a fishing rod first.","roll_snow":"I need fresh winter snow.",
                     "snowman":"I need three snowballs and snowy weather first.",
                     "build_oven":"I need three branches and no oven yet.",
-                    "bake":"I need an oven in the kitchen first.",
-                    "swim":"I'd rather not swim in falling snow.",
+                    "bake":"I need a kitchen oven and some flour.",
+                    "swim":"It's too cold for swimming.",
+                    "fly_kite":"I need my kite and a breeze on the ridge.",
+                    "catch_flies":"I look for fireflies on dry evenings outside winter.",
+                    "release":"I open my jar at dusk if I have fireflies.",
+                    "build_mill":"I need a farm and two branches for the mill.",
+                    "make_farm":"I only need one farm and it takes two branches.",
                     "stargaze":"I need a telescope and a clear night sky first.",
                     "water":"My carrots don't need water right now.","harvest":"The carrots aren't ripe yet.",
                     "plant":"I need seeds and an empty garden first.","chop":"I'd rather leave those trees standing.",

@@ -95,3 +95,12 @@ class ExpansionTests(unittest.TestCase):
                     self.assertEqual(r_wasm.media_type,"application/wasm")
                     self.assertEqual(r_wasm.headers["content-encoding"],"gzip")
                     self.assertIsNone(serve_webgl("/../secret.txt",wpath))
+                # Livestream key validation and status endpoint
+                self.assertEqual(client.get("/v1/livestream").status_code,200)
+                self.assertFalse(client.get("/v1/livestream").json()["configured"])
+                self.assertEqual(client.post("/v1/livestream",json={"action":"save_key","key":"bad key!"}).status_code,422)
+                r_save=client.post("/v1/livestream",json={"action":"save_key","key":"abcd-1234-efgh-5678"})
+                self.assertEqual(r_save.status_code,200)
+                self.assertTrue(r_save.json()["configured"])
+                self.assertNotIn("abcd-1234-efgh-5678",r_save.text)
+                self.assertEqual(client.post("/v1/livestream",json={"action":"stop"}).status_code,200)

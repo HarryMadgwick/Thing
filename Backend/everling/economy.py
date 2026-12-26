@@ -7,7 +7,7 @@ GOODS={"art":("Second picture frame",6),"rain":("Umbrella",12),
        "chimes":("Wind chimes",16),"furniture":("Furniture handcart",24),
        "fruit":("Strawberry plants",12),"boat":("Little sailboat",32),
        "friend":("Friend egg",50),"fishing":("Fishing rod",18),
-       "stars":("Telescope",22)}
+       "kite":("Patchwork kite",10),"stars":("Telescope",22)}
 PRODUCTS={**GOODS,"expansion":("Island expansion",100)}
 ALLOWANCE, RENT, POWER = 10,1,1
 
@@ -73,7 +73,7 @@ def budget(s):
         candidates=[k for k in GOODS if k in wishes and k not in p.owned and k not in w.fulfilled]
         def value(k):
             # Compare current need with the number of paydays before purchase.
-            use={"art":s.needs["creativity"]/12,"rain":9 if s.island.weather=="Rain" else 2,
+            use={"kite":8 if s.island.windy else 3,"art":s.needs["creativity"]/12,"rain":9 if s.island.weather=="Rain" else 2,
                  "chimes":s.needs["boredom"]/12,"furniture":min(9,w.moves),
                  "fishing":6 if s.island.food<5 else 3,"fruit":6 if s.island.food<6 else 3,"boat":s.needs["curiosity"]/14,
                  "friend":5+s.needs["loneliness"]/15,"stars":8 if s.island.minute<360 or s.island.minute>=1080 else 4+s.needs["curiosity"]/15}[k]

@@ -71,7 +71,7 @@ public partial class EverlingView
         Part(ovenObj,"5A4946",new(-.12f,1.35f,0),new(.16f,.6f,.16f),Disc);
         loaf=Part(ovenObj,"DF9F53",new(.4f,.69f,.25f),new(.28f,.16f,.22f),Ball);
         ovenObj.gameObject.SetActive(false);
-        var swingTree=Bundle(island,"Shore swing",new(.92f,0,-3.18f));
+        var swingTree=Bundle(island,"Shore swing",new(.92f,0,-10f));
         Part(swingTree,"7C4A2E",new(0,1.22f,0),new(.28f,1.22f,.28f),Disc);
         Part(swingTree,"589A55",new(.12f,2.45f,0),new(1.55f,1.05f,1.45f),Ball);
         Part(swingTree,"7C4A2E",new(-.48f,2.15f,0),new(1.1f,.16f,.16f));
@@ -136,16 +136,21 @@ public partial class EverlingView
             }else loaf.localScale=new(.28f,.16f,.22f);
         }
         if(telescope)telescope.gameObject.SetActive(life.purse!=null && life.purse.Has("stars"));
+        CountryFrame(t,progress,here);
         bool swimming=here && life.action=="swim";
         if(swimRing){
             swimRing.gameObject.SetActive(swimming);
             if(swimming){
                 float phase=(16-life.remaining+progress)/16f;
                 float across=Mathf.Sin(phase*Mathf.PI);
-                body.position=new Vector3(Mathf.Lerp(2.8f,5.9f,across),-.08f+.05f*Mathf.Sin(t*6),-1.4f+.25f*Mathf.Sin(t*2));
-                swimRing.position=new Vector3(body.position.x,-.18f,body.position.z);
+                float stroke=Mathf.Sin(t*5);
+                float wet=Mathf.SmoothStep(0,1,(across-.28f)*3);
+                body.position=new Vector3(2.8f+2.23f*across,wet*(-.35f+.05f*stroke),-1.4f-1.02f*Mathf.Clamp01(across*3)+.17f*across);
+                body.rotation=Quaternion.Euler(-20*wet,Mathf.Lerp(-90,90,Mathf.SmoothStep(0,1,(phase-.44f)*8)),0);
+                for(int i=0;i<arms.Length;i++)arms[i].localRotation=Quaternion.Euler(55*stroke,0,(i==0?-1:1)*75);
+                swimRing.position=new Vector3(body.position.x,.09f,body.position.z);
                 float ringScale=1.1f+.25f*Mathf.Sin(t*5);
-                swimRing.localScale=new(ringScale,.035f,ringScale);
+                swimRing.localScale=new(.66f*wet*ringScale,.005f,.32f*wet*ringScale);
             }
         }
         bool swinging=here && life.action=="swing";
@@ -154,7 +159,10 @@ public partial class EverlingView
             swingPivot.localRotation=Quaternion.Euler(arc,0,0);
             if(swinging){
                 var seat=swingPivot.TransformPoint(new Vector3(0,-1.48f,0));
-                body.position=seat;
+                float mount=Mathf.Clamp01(Mathf.Min(14-life.remaining+progress,life.remaining-progress)*2);
+                body.position=Vector3.Lerp(body.position,seat,mount);
+                body.rotation=Quaternion.Euler(arc*.6f,0,0);
+                for(int i=0;i<arms.Length;i++)arms[i].localRotation=Quaternion.Euler(15,0,(i==0?-1:1)*127);
             }
         }
         var keys=Keyboard.current;
@@ -162,11 +170,14 @@ public partial class EverlingView
             if(keys.mKey.wasPressedThisFrame)OpenAtlas();
             if(keys.bKey.wasPressedThisFrame)ToggleHuman();
         }
+        UpdateTouchPad();
         bean.gameObject.SetActive(rig.mode==MeadowCamera.Mode.Human);
-        if(!bean.gameObject.activeSelf || expanded || keys==null)return;
-        var dir=new Vector3((keys.dKey.isPressed?1:0)-(keys.aKey.isPressed?1:0),0,
-                           (keys.wKey.isPressed?1:0)-(keys.sKey.isPressed?1:0));
-        var step=Quaternion.Euler(0,rig.Heading,0)*dir.normalized*Mathf.Min(.22f,Time.deltaTime*(keys.leftShiftKey.isPressed?7:4));
+        if(!bean.gameObject.activeSelf || expanded)return;
+        var dir=new Vector3((keys!=null?(keys.dKey.isPressed?1:0)-(keys.aKey.isPressed?1:0):0)+rig.touchMove.x,0,
+                           (keys!=null?(keys.wKey.isPressed?1:0)-(keys.sKey.isPressed?1:0):0)+rig.touchMove.y);
+        if(dir.sqrMagnitude>1)dir.Normalize();
+        bool sprint=keys!=null && keys.leftShiftKey.isPressed || rig.touchMove.magnitude>.85f;
+        var step=Quaternion.Euler(0,rig.Heading,0)*dir*Mathf.Min(.22f,Time.deltaTime*(sprint?7:4));
         if(dir.sqrMagnitude>0){
             MoveBean(new(step.x,0,0));MoveBean(new(0,0,step.z));
             bean.rotation=Quaternion.Slerp(bean.rotation,Quaternion.LookRotation(-step),Time.deltaTime*13);
@@ -189,11 +200,30 @@ public partial class EverlingView
         }
         if(wave && arms.Length>0 && here)arms[0].localRotation=Quaternion.Euler(0,0,110+35*Mathf.Sin(10*t));
         if(Vector3.Distance(bean.position,body.position)>4)return;
-        if(keys.eKey.wasPressedThisFrame){
-            expanded=rig.reading=true;
-            ChangeTab(0);
-        }else if(keys.fKey.wasPressedThisFrame)_=Interact("wave");
-        else if(keys.gKey.wasPressedThisFrame)_=Interact("hug");
+        if(keys!=null){
+            if(keys.eKey.wasPressedThisFrame){
+                expanded=rig.reading=true;
+                ChangeTab(0);
+            }else if(keys.fKey.wasPressedThisFrame)_=Interact("wave");
+            else if(keys.gKey.wasPressedThisFrame)_=Interact("hug");
+        }
+    }
+
+    void UpdateTouchPad(){
+        rig.touchMove=Vector2.zero;
+        rig.blockDrag=false;
+        var touch=Touchscreen.current;
+        if(touch==null || expanded || (rig.mode!=MeadowCamera.Mode.Human && rig.mode!=MeadowCamera.Mode.Free))return;
+        var center=new Vector2(88,88);
+        foreach(var t in touch.touches){
+            if(!t.press.isPressed)continue;
+            var pos=t.position.ReadValue();
+            if(Vector2.Distance(pos,center)<=76){
+                rig.blockDrag=true;
+                rig.touchMove=Vector2.ClampMagnitude((pos-center)/52f,1);
+                break;
+            }
+        }
     }
 
     bool Walkable(Vector3 p){
@@ -252,12 +282,25 @@ public partial class EverlingView
     void DrawExplorer(){
         if(!bean || life==null || expanded)return;
         bool human=rig.mode==MeadowCamera.Mode.Human;
+        if(GUI.Button(new Rect(Screen.width-152,18,140,30),"View   "+rig.mode))rig.CycleMode();
         if(GUI.Button(new Rect(Screen.width-152,54,140,31),human?"Leave Human   B":"Human   B"))ToggleHuman();
         if(GUI.Button(new Rect(Screen.width-152,91,140,31),"Island map   M"))OpenAtlas();
+        if(GUI.Button(new Rect(Screen.width-152,128,68,28),"Eyes V"))rig.ToggleEyes();
+        if(GUI.Button(new Rect(Screen.width-80,128,68,28),"Home C"))rig.ToggleCottage();
+        if(human || rig.mode==MeadowCamera.Mode.Free){
+            var pad=new Rect(24,Screen.height-152,128,128);
+            GUI.Box(pad,"Move\n"+(rig.touchMove.sqrMagnitude>.05f?"*":""));
+        }
         if(human){
             bool near=Vector3.Distance(bean.position,body.position)<=4;
+            if(near){
+                float bx=Screen.width/2-135,by=Screen.height-96;
+                if(GUI.Button(new Rect(bx,by,84,34),"Talk (E)")){expanded=rig.reading=true;ChangeTab(0);}
+                if(GUI.Button(new Rect(bx+92,by,84,34),"Wave (F)"))_=Interact("wave");
+                if(GUI.Button(new Rect(bx+184,by,84,34),"Hug (G)"))_=Interact("hug");
+            }
             GUI.Box(new Rect(Screen.width/2-210,Screen.height-54,420,36),Time.time<greetingUntil?greeting:
-                near?"E  Talk      F  Wave      G  Hug":"WASD walk    Shift run    RMB look    Approach Everling");
+                near?"Tap or press E Talk, F Wave, G Hug":"WASD / Pad walk   Drag look");
         }
         if(rig.mode!=MeadowCamera.Mode.Atlas)return;
         GUI.Box(new Rect(Screen.width/2-110,Screen.height-49,220,32),$"Island diameter {26+rig.count*6}m");

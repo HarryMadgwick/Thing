@@ -144,6 +144,7 @@ def conversation(s,v,text):
         f"Friend: {s.family.name or 'not hatched'}, {s.family.activity}. Extra rooms: {s.family.rooms}. Shared games: {s.family.bond}. "
         f"Island expansions: {s.purse.expansions} (current radius {13.1+3*s.purse.expansions:.1f}m). "
         f"Bridges built: {s.island.bridges}. Fish caught: {s.island.fish}. Snowmen: {s.island.snowmen}. My map marks {s.island.markers}. "
+        f"Farm built: {s.island.farm}, wheat, tomatoes, pumpkins, sunflowers, sweetcorn and peas at {s.island.field_growth}%. Mill built: {s.island.mill}. Wheat {s.island.wheat}, flour {s.island.flour}. Windy: {s.island.windy}, kite flights {s.island.flights}. Fireflies in jar {s.island.jar}, dusk releases {s.island.releases}. "
         f"Kitchen oven: {'built' if s.island.oven else 'none'}, loaves baked: {s.island.loaves}. Pond swims: {s.island.swims}. Shore swings: {s.island.swings}. Stargazing nights: {s.island.stargazed}. "
         f"Recent sewing: {s.island.sewn[:4]}. Strawberry harvests: {s.island.berry_picks}. Sailing trips: {s.island.voyages}. "
         f"Rain ponds: {sum(p.water==100 for p in s.home.workshop.earth)}. "

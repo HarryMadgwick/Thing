@@ -148,6 +148,14 @@
 - Updated `Backend/tests/test_expansion.py` and `Documentation/OVH-Cloud.md`; all 51 Python tests passed.
 - WebGL player build was not executed because Unity `6000.7.1f1` on this PC currently has only `windowsstandalonesupport` installed (no WebGL module).
 
+## Desktop/mobile WebGL controls and 24h YouTube livestream
+- Updated `MeadowCamera.cs` and `Explorer.cs` with single-finger touch orbit, two-finger pinch zoom, on-screen touch movement pad (Human/Free modes), clickable view/camera buttons (`View`, `Human`, `Island map`, `Eyes`, `Home`), and clickable `Talk (E)` / `Wave (F)` / `Hug (G)` buttons alongside full desktop keyboard+mouse support.
+- Added `?stream=1` / `-everlingStream` UI-free Cinema mode in `WebTransport.cs` and `EverlingView.cs`.
+- Added `Backend/everling/livestream.py` (`StreamManager` supervising `Xvfb` + `chromium` WebGL + `ffmpeg` RTMP to YouTube, storing the key in `Data/youtube.key`), wired `/v1/livestream` in `api.py` and `remote.py`, and added the **YouTube 24h Livestream** section in `FieldJournal.cs` Settings.
+- Ran `python -m unittest discover -s Backend/tests`: all 55 tests passed (including `test_expansion.py` livestream key validation and status tests).
+- `Scripts/Unity.ps1` and Unity WebGL build were not run because the Unity Editor (`6000.7.1f1`) is open on the workspace.
+
+
 
 ## Web Companion and OVH Cloud deployment
 - Added `Backend/everling/web.py` serving a self-contained mobile-friendly HTML5 Canvas & tab UI at `GET /web` (and `GET /` on the authenticated `Gateway`).
@@ -169,6 +177,14 @@
 - Updated `Backend/everling/remote.py` (`serve_webgl`) to serve `Builds/WebGL/` static files (with `.wasm`/`.gz`/`.br` MIME/encoding headers and path-traversal protection) at `/` when present, falling back to `/web`.
 - Updated `Backend/tests/test_expansion.py` and `Documentation/OVH-Cloud.md`; all 51 Python tests passed.
 - WebGL player build was not executed because Unity `6000.7.1f1` on this PC currently has only `windowsstandalonesupport` installed (no WebGL module).
+
+## Desktop/mobile WebGL controls and 24h YouTube livestream
+- Updated `MeadowCamera.cs` and `Explorer.cs` with single-finger touch orbit, two-finger pinch zoom, on-screen touch movement pad (Human/Free modes), clickable view/camera buttons (`View`, `Human`, `Island map`, `Eyes`, `Home`), and clickable `Talk (E)` / `Wave (F)` / `Hug (G)` buttons alongside full desktop keyboard+mouse support.
+- Added `?stream=1` / `-everlingStream` UI-free Cinema mode in `WebTransport.cs` and `EverlingView.cs`.
+- Added `Backend/everling/livestream.py` (`StreamManager` supervising `Xvfb` + `chromium` WebGL + `ffmpeg` RTMP to YouTube, storing the key in `Data/youtube.key`), wired `/v1/livestream` in `api.py` and `remote.py`, and added the **YouTube 24h Livestream** section in `FieldJournal.cs` Settings.
+- Ran `python -m unittest discover -s Backend/tests`: all 55 tests passed (including `test_expansion.py` livestream key validation and status tests).
+- `Scripts/Unity.ps1` and Unity WebGL build were not run because the Unity Editor (`6000.7.1f1`) is open on the workspace.
+
 
 
 

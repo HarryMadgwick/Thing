@@ -301,6 +301,75 @@
     },
     "Island": {
       "properties": {
+        "farm": {
+          "default": false,
+          "title": "Farm",
+          "type": "boolean"
+        },
+        "mill": {
+          "default": false,
+          "title": "Mill",
+          "type": "boolean"
+        },
+        "field_growth": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Field Growth",
+          "type": "integer"
+        },
+        "harvest_rounds": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Harvest Rounds",
+          "type": "integer"
+        },
+        "wheat": {
+          "default": 0,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Wheat",
+          "type": "integer"
+        },
+        "flour": {
+          "default": 1,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Flour",
+          "type": "integer"
+        },
+        "windy": {
+          "default": false,
+          "title": "Windy",
+          "type": "boolean"
+        },
+        "flights": {
+          "default": 0,
+          "title": "Flights",
+          "type": "integer"
+        },
+        "last_flight": {
+          "default": 0,
+          "title": "Last Flight",
+          "type": "integer"
+        },
+        "jar": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Jar",
+          "type": "integer"
+        },
+        "releases": {
+          "default": 0,
+          "title": "Releases",
+          "type": "integer"
+        },
+        "last_release": {
+          "default": 0,
+          "title": "Last Release",
+          "type": "integer"
+        },
         "bridges": {
           "default": 0,
           "minimum": 0,

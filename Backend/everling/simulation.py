@@ -15,6 +15,14 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # Duration, per-second recovery while active
 ACTIONS = {
+    "make_farm": (18, {"energy":-.2,"accomplishment":2}),
+    "sow": (12, {"stress":-1,"accomplishment":1}),
+    "reap": (13, {"energy":-.1,"happiness":1}),
+    "build_mill": (18, {"energy":-.2,"accomplishment":2}),
+    "mill": (10, {"accomplishment":1}),
+    "catch_flies": (9, {"curiosity":-2,"boredom":-2}),
+    "release": (8, {"stress":-2,"happiness":2}),
+    "fly_kite": (21, {"boredom":-2,"happiness":1}),
     "build_oven": (18, {"accomplishment":2,"happiness":1}),
     "bake": (20, {"creativity":-1,"accomplishment":2,"happiness":2}),
     "swim": (16, {"boredom":-3,"happiness":2,"energy":-.16,"stress":-2}),

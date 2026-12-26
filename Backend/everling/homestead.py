@@ -74,7 +74,7 @@ def options(s):
     if w.seeds>1 and len(h.blooms)<len(SITES):
         scores["flowers"]=41 if due else 0
     if s.seq>=h.next_move and not all(k in h.workshop.sheltered for k in ("flowerpot","lantern")):
-        scores["move"]=40 if due else 0
+        scores["move"]=59 if s.seq-h.next_move>=4500 else 40 if due else 0
     wants_pair=h.mural and not h.companion_picture and "art" in s.purse.owned
     if h.painting and h.painting!=h.mural and (wants_pair or s.seq>=h.next_mural):
         scores["decorate"]=52 if due else 0
@@ -243,6 +243,10 @@ def explain(s):
                    draw_map="I want to mark the places I love.",roll_snow="The snow is perfect for rolling!",
                    snowman="Three snowballs, a carrot nose and a smile.",
                    build_oven="Three branches will help me build a little oven.",
+                   make_farm="I'll frame six beds by the lagoon.",sow="Time to sow grain, flowers and vegetables.",
+                   reap="My farm is ripe. I'll keep the wheat for bread.",build_mill="I can make flour with a grain mill.",
+                   mill="I'll grind a portion of wheat for the oven.",catch_flies="I'll keep the lights until dusk.",
+                   release="It's dusk. Time to let the fireflies go!",fly_kite="There's a breeze up on the ridge.",
                    bake="The kitchen smells ready for fresh bread.",
                    swim="The pond looks so inviting for a swim.",
                    swing="I want to swing out over the shore.",

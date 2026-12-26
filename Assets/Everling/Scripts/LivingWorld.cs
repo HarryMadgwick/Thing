@@ -64,6 +64,7 @@ public partial class EverlingView
         PrepareMarket(island,white);
         PrepareOutdoors(island);
         PrepareFamily(island);
+        PrepareCountry(island);
         PreparePastimes(island);
         var green=leaves[0].GetComponent<Renderer>().sharedMaterial;
         Transform Piece(Transform parent,PrimitiveType type,Material mat,Vector3 size,Vector3 point){
@@ -169,6 +170,7 @@ public partial class EverlingView
             case "plant_berries": case "pick_berries": aim=berryBed.position; break;
             case "fish": return 0;
             case "build_oven": case "bake": return 90;
+            case "make_farm": case "mill": case "build_mill": case "reap": case "sow": return 180;
             case "swim": return -90;
             case "swing": return 0;
             case "stargaze": return 35;
@@ -222,7 +224,7 @@ public partial class EverlingView
         bool carrying=hauling || !string.IsNullOrEmpty(h.moving_to);
         bool occupied=!walking && life.route.Length==0;
         string a=occupied?life.action:"";
-        bool working=a=="bridge" || a=="draw_map" || a=="reclaim" || a=="extend" || a=="make_bed" || a=="sculpt" || a=="assemble" || a=="chop" || a=="construct" || a=="build" || a=="write" || a=="paint" || a=="decorate";
+        bool working=a=="build_mill" || a=="build_oven" || a=="make_farm" || a=="mill" || a=="bridge" || a=="draw_map" || a=="reclaim" || a=="extend" || a=="make_bed" || a=="sculpt" || a=="assemble" || a=="chop" || a=="construct" || a=="build" || a=="write" || a=="paint" || a=="decorate";
         float phase=(life.seq+progress)*4.5f;
         stroke=Mathf.Lerp(stroke,working?1:0,dt*10);
         tool.gameObject.SetActive(working);
@@ -251,7 +253,7 @@ public partial class EverlingView
             cheer=Mathf.Max(0,cheer-dt);
             body.position+=Vector3.up*(.28f*Mathf.Abs(Mathf.Sin(cheer*Mathf.PI*2/1.3f)));
         }
-        bool tend=a=="roll_snow" || a=="snowman" || a=="plant_berries" || a=="pick_berries" || a=="plant" || a=="water" || a=="flowers" || a=="replant" || a=="harvest";
+        bool tend=a=="bake" || a=="reap" || a=="sow" || a=="roll_snow" || a=="snowman" || a=="plant_berries" || a=="pick_berries" || a=="plant" || a=="water" || a=="flowers" || a=="replant" || a=="harvest";
         float slope=walking?Mathf.Clamp((level-lastHeight)/Mathf.Max(.001f,dt)*19,-18,18):0;
         lastHeight=level;
         if(a=="sculpt")tip.localScale=new Vector3(.32f,.07f,.28f);

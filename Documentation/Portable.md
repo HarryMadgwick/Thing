@@ -50,8 +50,14 @@ The new friend has a name, energy, hunger and its own schedule. It eats from the
 
 ## Maps, bridges and visitors
 
-Press M for the archipelago. Each island has a permanent location in a winding grid. Select a label to focus on it. Maps show up to 16 islands per page, including home on the first page. The star marks Everling. The shop arrows also focus individual islands. Existing expansion purchases are recognised automatically. Everling gathers four branches per bridge and builds from home outwards. Ferries remain available for distant islands. The Island journal shows Everling’s own home map after it has drawn one. Numbered pins identify up to five favourite places.
+Press M to see the island overview. Each expansion adds three metres to the radius of the same island and extends the pier. Everling can build a pond footbridge with four branches. The Island journal shows Everling's own home map after it has drawn one. Numbered pins identify up to five favourite places.
 
-Press B or click Human to appear on Everling’s current island. WASD moves relative to the camera. Hold left Shift to run, and drag with the right mouse button to orbit. Walk across completed bridges and enter the cottage through the front door. Approach Everling and press E to chat, F to wave, or G for a nearby hug. Greetings have a six-second cooldown. Press B to leave. The visitor is session-only.
+Press B or click Human to appear on Everling’s current island. WASD moves relative to the camera. Hold left Shift to run, and drag with the right mouse button to orbit. Enter the cottage through the front door. Approach Everling and press E to chat, F to wave, or G for a nearby hug. Greetings have a six-second cooldown. Press B to leave. The visitor is session-only.
 
 In winter snowfall Everling can roll balls and stack three into a snowman. Snow creations melt after winter. A fishing rod costs 18 gold. Everling can fish at the south pier with it and add catches to the pantry. Try "build a bridge", "draw a map", "go fishing" or "roll a snowball" in chat. These actions depend on the available materials, season and Everling’s own decisions.
+
+## Farm and bakery
+
+Everling builds six raised beds at the lagoon and a grain mill on the trail for two branches each. The kitchen oven needs three branches. One starter portion of flour makes the first loaf. Further loaves use wheat from the farm. Tomatoes, pumpkins, sunflower seeds, sweetcorn and peas also supply the pantry. Rain speeds up growth and winter slows it down. Check the Island journal for progress.
+
+Try asking "make a farm", "sow crops", "harvest the farm", "build a mill", "mill wheat" or "bake bread". Everling can also swim outside winter and swing from the beach tree. On dry evenings outside winter, look for a little jar in the grove. Everling opens it at dusk, by 20:00 at the latest. The patchwork kite costs 10 gold and flies on breezy days at the ridge.

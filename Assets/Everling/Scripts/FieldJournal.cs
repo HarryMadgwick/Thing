@@ -21,15 +21,18 @@ public partial class EverlingView
         public long seq;
     }
     [Serializable] class CopyResult { public string filename; }
+    [Serializable] class StreamStatus { public bool configured, enabled, running; public string error; }
+    [Serializable] class StreamCmd { public string action, key; }
 
     int tab, page;
     Work[] works=Array.Empty<Work>();
     Work selected;
     Dashboard stats;
+    StreamStatus streamStatus;
     Texture2D picture;
     Vector2 panelScroll;
     bool loading, confirmStop;
-    string message="";
+    string message="", youtubeKey="";
     readonly string[] tabs={"Chat","Island","Gallery","Monitor","Settings","Shop"};
     readonly string[] modes={"Eco 30","Balanced 60","High 120"};
 
@@ -57,6 +60,8 @@ public partial class EverlingView
             switch(action) {
                 case "dashboard":
                     stats=JsonUtility.FromJson<Dashboard>(Encoding.UTF8.GetString(bytes)); break;
+                case "livestream":
+                    streamStatus=JsonUtility.FromJson<StreamStatus>(Encoding.UTF8.GetString(bytes)); break;
                 case "gallery": case "older":
                     var list=JsonUtility.FromJson<Collection>(Encoding.UTF8.GetString(bytes)).items;
                     if(action=="older" && list.Length==0){message="Beginning of the collection.";break;}
@@ -99,6 +104,7 @@ public partial class EverlingView
         message=""; gifting=false; settings=false; confirmStop=false; GUI.FocusControl(null);
         if(tab==2) _=LoadPanel("gallery");
         if(tab==3) _=LoadPanel("dashboard");
+        if(tab==4) _=LoadPanel("livestream");
         if(tab==0){ focusDraft=true; _=Request("mind"); }
     }
 
@@ -128,6 +134,12 @@ public partial class EverlingView
                 GUILayout.Space(8);
             }
             DrawChart(text,small);
+            GUILayout.Label("Farm and bakery",text);
+            GUILayout.Label(w.farm?"Wheat, tomatoes, pumpkins, sunflowers, sweetcorn and peas":"No beds by the lagoon yet",small);
+            if(w.farm)Meter("Field growth",w.field_growth);
+            GUILayout.Label($"Harvests {w.harvest_rounds}   /   Wheat {w.wheat}   /   Flour {w.flour}   /   Loaves baked {w.loaves}",small);
+            GUILayout.Label($"Mill {(w.mill?"built":"planned")}   /   Oven {(w.oven?"built":"planned")}",small);
+            GUILayout.Label($"{(w.windy?"Breezy":"Still")}   /   Kite flights {w.flights}   /   Fireflies {w.jar}   /   Releases {w.releases}",small);
             GUILayout.Label("Vegetable garden",text);
             GUILayout.Label(w.growth==0?"Empty bed":w.growth==100?"Ready to harvest":"Carrots growing",small);
             Meter("Growth",w.growth);
@@ -220,6 +232,8 @@ public partial class EverlingView
             if(index!=profile) SetProfile(index);
             GUILayout.Space(12);
             AudioSettings(text,small);
+            GUILayout.Space(12);
+            DrawLivestreamSettings(text,small);
             GUILayout.Space(16);
             if(!Remote){
             GUILayout.Label("Local save",text);
@@ -249,6 +263,41 @@ public partial class EverlingView
         GUILayout.EndScrollView();
         GUI.enabled=true;
         GUILayout.Label(message,small);
+    }
+
+    async Task SendStreamCmd(string action){
+        loading=true;
+        message="Updating livestream...";
+        try{
+            var payload=JsonUtility.ToJson(new StreamCmd{action=action,key=youtubeKey.Trim()});
+            var res=await ApiPost(Api+"livestream",payload);
+            if(res.ok){
+                streamStatus=JsonUtility.FromJson<StreamStatus>(res.text);
+                youtubeKey="";
+                message=streamStatus.running?"24h livestream started.":action=="stop"?"Livestream stopped.":"Stream key saved.";
+            }else{
+                message=res.text;
+            }
+        }catch(Exception e){message=e.Message;}
+        finally{loading=false;}
+    }
+
+    void DrawLivestreamSettings(GUIStyle text,GUIStyle small){
+        GUILayout.Label("YouTube 24h Livestream",text);
+        string statusText=streamStatus==null?"Checking server..."
+            :streamStatus.running?"Live (streaming WebGL without UI)"
+            :streamStatus.enabled?"Starting..."
+            :streamStatus.configured?"Stopped (key saved on server)"
+            :"Not configured";
+        GUILayout.Label(statusText,small);
+        if(streamStatus!=null && !string.IsNullOrEmpty(streamStatus.error))
+            GUILayout.Label(streamStatus.error,small);
+        GUILayout.Label("YouTube stream key (stored securely on server)",small);
+        youtubeKey=GUILayout.PasswordField(youtubeKey,'*',64);
+        GUILayout.BeginHorizontal();
+        if(GUILayout.Button("Start 24h stream"))_=SendStreamCmd("start");
+        if(GUILayout.Button("Stop stream"))_=SendStreamCmd("stop");
+        GUILayout.EndHorizontal();
     }
 
     void Meter(string label,float value)
