@@ -282,11 +282,11 @@ public partial class EverlingView
     void DrawExplorer(){
         if(!bean || life==null || expanded)return;
         bool human=rig.mode==MeadowCamera.Mode.Human;
-        if(GUI.Button(new Rect(Screen.width-152,18,140,30),"View   "+rig.mode))rig.CycleMode();
         if(GUI.Button(new Rect(Screen.width-152,54,140,31),human?"Leave Human   B":"Human   B"))ToggleHuman();
         if(GUI.Button(new Rect(Screen.width-152,91,140,31),"Island map   M"))OpenAtlas();
-        if(GUI.Button(new Rect(Screen.width-152,128,68,28),"Eyes V"))rig.ToggleEyes();
-        if(GUI.Button(new Rect(Screen.width-80,128,68,28),"Home C"))rig.ToggleCottage();
+        if(GUI.Button(new Rect(Screen.width-152,128,140,28),"View   "+rig.mode))rig.CycleMode();
+        if(GUI.Button(new Rect(Screen.width-152,160,68,28),"Eyes V"))rig.ToggleEyes();
+        if(GUI.Button(new Rect(Screen.width-80,160,68,28),"Home C"))rig.ToggleCottage();
         if(human || rig.mode==MeadowCamera.Mode.Free){
             var pad=new Rect(24,Screen.height-152,128,128);
             GUI.Box(pad,"Move\n"+(rig.touchMove.sqrMagnitude>.05f?"*":""));
