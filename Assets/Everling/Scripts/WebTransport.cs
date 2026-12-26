@@ -57,6 +57,7 @@ public partial class EverlingView
         if(streamMode && rig){
             rig.hidden=true;
             rig.mode=MeadowCamera.Mode.Cinema;
+            SetProfile(0);
         }
     }
 

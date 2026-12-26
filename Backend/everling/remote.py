@@ -19,7 +19,7 @@ MIME_TYPES = {
 }
 
 
-def serve_webgl(path, webgl_dir=WEBGL_DIR):
+def serve_webgl(path, webgl_dir=WEBGL_DIR, query=b""):
     if not (webgl_dir / "index.html").is_file():
         return None
     rel = "index.html" if path in ("/", "") else path.lstrip("/")
@@ -36,7 +36,13 @@ def serve_webgl(path, webgl_dir=WEBGL_DIR):
         name = name[:-3]
     ext = Path(name).suffix.lower()
     media = MIME_TYPES.get(ext) or mimetypes.guess_type(name)[0] or "application/octet-stream"
-    return Response(target.read_bytes(), media_type=media, headers=headers)
+    data = target.read_bytes()
+    if rel == "index.html" and b"stream=1" in query:
+        css = (b"<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}"
+               b"#unity-container,#unity-fullscreen-container,#unity-canvas{width:100vw!important;height:100vh!important;position:fixed!important;inset:0!important;margin:0!important;transform:none!important}"
+               b"#unity-footer{display:none!important}</style></head>")
+        data = data.replace(b"</head>", css, 1)
+    return Response(data, media_type=media, headers=headers)
 
 
 def pairing_key(root):
@@ -71,7 +77,7 @@ class Gateway:
                 return await Response(web_page(),media_type="text/html",headers={
                     "Content-Security-Policy":"default-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
                     "Cache-Control":"no-store"})(scope,receive,send)
-            if (webgl:=serve_webgl(path)) is not None:
+            if (webgl:=serve_webgl(path,query=scope.get("query_string",b""))) is not None:
                 return await webgl(scope,receive,send)
             if path=="/":
                 from .web import web_page
