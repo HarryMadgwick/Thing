@@ -40,7 +40,8 @@ def serve_webgl(path, webgl_dir=WEBGL_DIR, query=b""):
     if rel == "index.html" and b"stream=1" in query:
         css = (b"<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}"
                b"#unity-container,#unity-fullscreen-container,#unity-canvas{width:100vw!important;height:100vh!important;position:fixed!important;inset:0!important;margin:0!important;transform:none!important}"
-               b"#unity-footer{display:none!important}</style></head>")
+               b"#unity-footer{display:none!important}</style>"
+               b"<script>Object.defineProperty(window,'devicePixelRatio',{get:function(){return 0.75;}});</script></head>")
         data = data.replace(b"</head>", css, 1)
     return Response(data, media_type=media, headers=headers)
 

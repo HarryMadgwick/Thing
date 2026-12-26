@@ -111,7 +111,7 @@ class StreamManager:
         env = {**os.environ, "DISPLAY": display}
         log_path = self.root / "livestream.log"
         log_file = log_path.open("a", encoding="utf-8", buffering=1)
-        xvfb = subprocess.Popen([bins["xvfb"], display, "-screen", "0", "854x480x24", "-nolisten", "tcp"],
+        xvfb = subprocess.Popen([bins["xvfb"], display, "-screen", "0", "640x360x24", "-nolisten", "tcp"],
                                 stdout=log_file, stderr=log_file)
         time.sleep(1.0)
         browser = subprocess.Popen([
@@ -119,15 +119,15 @@ class StreamManager:
             "--no-first-run", "--user-data-dir=/tmp/everling-stream-profile",
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl",
             "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required",
-            "--force-device-scale-factor=1", "--window-size=854,480", "--window-position=0,0", "--kiosk", f"--app={url}",
+            "--force-device-scale-factor=1", "--window-size=640,360", "--window-position=0,0", "--kiosk", f"--app={url}",
         ], env=env, stdout=log_file, stderr=log_file)
         ffmpeg = subprocess.Popen([
             bins["ffmpeg"], "-y",
-            "-f", "x11grab", "-draw_mouse", "0", "-video_size", "854x480", "-framerate", "24", "-i", display,
+            "-f", "x11grab", "-draw_mouse", "0", "-video_size", "640x360", "-framerate", "20", "-i", display,
             "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
             "-vf", "scale=1280:720:flags=bilinear",
-            "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "2500k", "-maxrate", "2500k",
-            "-bufsize", "5000k", "-pix_fmt", "yuv420p", "-g", "48",
+            "-c:v", "libx264", "-preset", "ultrafast", "-threads", "2", "-b:v", "2500k", "-maxrate", "2500k",
+            "-bufsize", "5000k", "-pix_fmt", "yuv420p", "-g", "40",
             "-c:a", "aac", "-b:a", "128k", "-f", "flv",
             f"rtmp://a.rtmp.youtube.com/live2/{yt_key}",
         ], env=env, stdout=log_file, stderr=log_file)
