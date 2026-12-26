@@ -117,7 +117,18 @@ sudo ufw enable
 
 ---
 
-## 5. Optional: Local LLM (Ollama) on OVH
+## 5. Full 3D Unity WebGL Build (Optional)
+
+By default, `/` serves the lightweight 2D Web Companion. If you want the **full 3D Unity client** at `https://everling.yourdomain.com/`:
+
+1. On your Windows PC, open **Unity Hub** → **Installs** → gear icon on **6000.7.1f1** → **Add modules** → install **WebGL Build Support**.
+2. In the Unity Editor, run **Everling > Build WebGL** (this builds into `Builds/WebGL/`).
+3. Upload the `Builds/WebGL` folder to `/opt/everling/Builds/WebGL` on your OVH server (for example with `scp -r Builds/WebGL root@your-ovh-ip:/opt/everling/Builds/`).
+4. Open `https://everling.yourdomain.com/` — `Gateway` automatically serves `Builds/WebGL/index.html` (the 2D companion remains available at `/web`). Enter your `Data/remote.key` at the in-game prompt to connect.
+
+---
+
+## 6. Optional: Local LLM (Ollama) on OVH
 
 Everling's deterministic dialogue and autonomous simulation work out of the box with zero GPU. If your OVH instance has enough RAM or a GPU and you want LLM-powered chat:
 

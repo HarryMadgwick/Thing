@@ -127,6 +127,14 @@ public static partial class EverlingSetup
         var report = BuildPipeline.BuildPlayer(new[]{Path},"Builds/Everling.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
         if(report.summary.result != BuildResult.Succeeded) throw new IOException("Build failed");
     }
+
+    [MenuItem("Everling/Build WebGL")]
+    public static void BuildWebGL()
+    {
+        Setup();
+        var report = BuildPipeline.BuildPlayer(new[]{Path},"Builds/WebGL",BuildTarget.WebGL,BuildOptions.None);
+        if(report.summary.result != BuildResult.Succeeded) throw new IOException("WebGL build failed — install WebGL Build Support in Unity Hub first");
+    }
 }
 
 

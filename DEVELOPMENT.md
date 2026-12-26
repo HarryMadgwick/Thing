@@ -141,6 +141,14 @@
 - Updated `Shared/schemas/state.json`, `test_expansion.py`, and `test_outdoors.py`; all 51 Python unit tests passed.
 - `Scripts/Unity.ps1` was not run because the Unity Editor (`6000.7.1f1`) is open on the workspace.
 
+## Unity WebGL web client support
+- Added `Assets/Everling/Scripts/WebTransport.cs` (`UNITY_WEBGL` `UnityWebRequest` transport, same-origin `/v1/` endpoint, and in-game `remote.key` prompt) and updated `EverlingView.cs`, `Connections.cs`, `Conversation.cs`, `Explorer.cs`, `FieldJournal.cs`, `IslandView.cs`, and `LivingWorld.cs`.
+- Added `Everling/Build WebGL` menu item in `Assets/Editor/Everling/EverlingSetup.cs` outputting to `Builds/WebGL`.
+- Updated `Backend/everling/remote.py` (`serve_webgl`) to serve `Builds/WebGL/` static files (with `.wasm`/`.gz`/`.br` MIME/encoding headers and path-traversal protection) at `/` when present, falling back to `/web`.
+- Updated `Backend/tests/test_expansion.py` and `Documentation/OVH-Cloud.md`; all 51 Python tests passed.
+- WebGL player build was not executed because Unity `6000.7.1f1` on this PC currently has only `windowsstandalonesupport` installed (no WebGL module).
+
+
 ## Web Companion and OVH Cloud deployment
 - Added `Backend/everling/web.py` serving a self-contained mobile-friendly HTML5 Canvas & tab UI at `GET /web` (and `GET /` on the authenticated `Gateway`).
 - Updated `Backend/everling/remote.py` to serve the Web Companion shell on `/` and `/web`, enforce `Bearer` token auth on all `/v1/*` routes, and strip `origin` on authenticated gateway calls so browser `fetch()` works without weakening `127.0.0.1:8765` local protection.
@@ -154,6 +162,14 @@
 - Updated `IslandView.cs`, `Archipelago.cs`, `Pastimes.cs`, and `Explorer.cs` so the dock planks/posts, moored/sailing boat (`skiff`), and Human walkable pier corridor move south with island expansions.
 - Updated `Shared/schemas/state.json` and `test_expansion.py`; all 51 Python unit tests passed.
 - `Scripts/Unity.ps1` was not run because the Unity Editor (`6000.7.1f1`) is open on the workspace.
+
+## Unity WebGL web client support
+- Added `Assets/Everling/Scripts/WebTransport.cs` (`UNITY_WEBGL` `UnityWebRequest` transport, same-origin `/v1/` endpoint, and in-game `remote.key` prompt) and updated `EverlingView.cs`, `Connections.cs`, `Conversation.cs`, `Explorer.cs`, `FieldJournal.cs`, `IslandView.cs`, and `LivingWorld.cs`.
+- Added `Everling/Build WebGL` menu item in `Assets/Editor/Everling/EverlingSetup.cs` outputting to `Builds/WebGL`.
+- Updated `Backend/everling/remote.py` (`serve_webgl`) to serve `Builds/WebGL/` static files (with `.wasm`/`.gz`/`.br` MIME/encoding headers and path-traversal protection) at `/` when present, falling back to `/web`.
+- Updated `Backend/tests/test_expansion.py` and `Documentation/OVH-Cloud.md`; all 51 Python tests passed.
+- WebGL player build was not executed because Unity `6000.7.1f1` on this PC currently has only `windowsstandalonesupport` installed (no WebGL module).
+
 
 
 

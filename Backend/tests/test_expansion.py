@@ -82,3 +82,16 @@ class ExpansionTests(unittest.TestCase):
                 self.assertIn("Everling",client.get("/web").text)
                 self.assertEqual(TestClient(app).get("/web").status_code,200)
                 self.assertNotEqual(client.post("/v1/visit",json={"action":"wave","section":0,"x":0,"z":0},headers={"origin":"https://example.com"}).status_code,403)
+                # WebGL static serving with MIME types, gzip encoding, and path traversal guard
+                from Backend.everling.remote import serve_webgl
+                with TemporaryDirectory() as wdir:
+                    wpath=Path(wdir)
+                    (wpath/"index.html").write_text("<html>Unity WebGL</html>")
+                    (wpath/"Build").mkdir()
+                    (wpath/"Build/app.wasm.gz").write_bytes(b"wasmdata")
+                    r_idx=serve_webgl("/",wpath)
+                    self.assertEqual(r_idx.media_type,"text/html")
+                    r_wasm=serve_webgl("/Build/app.wasm.gz",wpath)
+                    self.assertEqual(r_wasm.media_type,"application/wasm")
+                    self.assertEqual(r_wasm.headers["content-encoding"],"gzip")
+                    self.assertIsNone(serve_webgl("/../secret.txt",wpath))

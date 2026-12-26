@@ -58,19 +58,18 @@ public partial class EverlingView
         busy=true;
         notice=path=="chat" && model.Length>0 ? "Waiting for Ollama. The first reply can take longer." : "Connecting...";
         try {
-            using var data = payload==null ? null : new StringContent(JsonUtility.ToJson(payload),Encoding.UTF8,"application/json");
-            using var response = data==null ? await local.GetAsync(Api+path,stop.Token) :
-                await local.PostAsync(Api+path,data,stop.Token);
-            if (!response.IsSuccessStatusCode) {
+            var response = payload==null ? await ApiGet(Api+path) :
+                await ApiPost(Api+path,JsonUtility.ToJson(payload));
+            if (!response.ok) {
                 if(path=="gift"){
-                    notice=(int)response.StatusCode==409?"Purse changed. Check the ledger before giving again.":"Gift declined. Check the amount and backend version.";
+                    notice=response.status==409?"Purse changed. Check the ledger before giving again.":"Gift declined. Check the amount and backend version.";
                     return;
                 }
-                notice = (int)response.StatusCode==404 ? "Choose Everling > Restart Backend to enable chat." :
-                    "Request failed ("+(int)response.StatusCode+"). Check the input and try again.";
+                notice = response.status==404 ? "Choose Everling > Restart Backend to enable chat." :
+                    "Request failed ("+response.status+"). Check the input and try again.";
                 return;
             }
-            string raw = await response.Content.ReadAsStringAsync();
+            string raw = response.text;
             if(path=="gift"){
                 var receipt=JsonUtility.FromJson<Purse>(raw);
                 var gift=(Gift)payload;

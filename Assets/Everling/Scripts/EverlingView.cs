@@ -44,8 +44,11 @@ public partial class EverlingView : MonoBehaviour
             part => part.parent == body && part.localPosition.y < .25f);
         soles = Array.ConvertAll(feet, part => part.localPosition);
         PrepareIsland();
+        InitWebClient();
         if(Remote){
+#if !UNITY_WEBGL || UNITY_EDITOR
             local.DefaultRequestHeaders.Authorization=new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer",pairedKey);
+#endif
             _=PollRemote();
         }else{
             _ = StartPortable();
@@ -181,6 +184,7 @@ public partial class EverlingView : MonoBehaviour
             GUI.Box(new Rect(18,87,width-4,33),$"Day {w.day}    {w.minute/60:00}:{w.minute%60:00}    {w.season}    {w.weather}");
         }
         if(bootError.Length>0 && !online) GUI.Label(new Rect(18,170,475,50),bootError);
+        DrawWebAuth();
         DrawExplorer();
         if(rig.mode==MeadowCamera.Mode.Atlas && !expanded)return;
         Thoughts();

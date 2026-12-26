@@ -225,10 +225,9 @@ public partial class EverlingView
         var p=bean.position-Center(life.section);
         try{
             var v=new Visit{action=action,section=life.section,x=p.x,z=p.z};
-            using var data=new StringContent(JsonUtility.ToJson(v),Encoding.UTF8,"application/json");
-            using var result=await local.PostAsync(Api+"visit",data,stop.Token);
-            if(result.IsSuccessStatusCode)gesture=action;
-            greeting=result.IsSuccessStatusCode?JsonUtility.FromJson<Reply>(await result.Content.ReadAsStringAsync()).reply:"Move closer or wait a moment.";
+            var result=await ApiPost(Api+"visit",JsonUtility.ToJson(v));
+            if(result.ok)gesture=action;
+            greeting=result.ok?JsonUtility.FromJson<Reply>(result.text).reply:"Move closer or wait a moment.";
         }catch(Exception){greeting="Unable to reach Everling.";}
         finally{visiting=false;greetingUntil=Time.time+3;}
     }

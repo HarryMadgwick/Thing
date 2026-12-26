@@ -1,8 +1,42 @@
 """Paired game clients have a separate, restricted loopback entry point."""
+import mimetypes
 import os
 import re
 import secrets
+from pathlib import Path
 from starlette.responses import Response
+
+WEBGL_DIR = Path(__file__).resolve().parents[2] / "Builds/WebGL"
+MIME_TYPES = {
+    ".html": "text/html",
+    ".js": "application/javascript",
+    ".wasm": "application/wasm",
+    ".data": "application/octet-stream",
+    ".json": "application/json",
+    ".css": "text/css",
+    ".png": "image/png",
+    ".ico": "image/x-icon",
+}
+
+
+def serve_webgl(path, webgl_dir=WEBGL_DIR):
+    if not (webgl_dir / "index.html").is_file():
+        return None
+    rel = "index.html" if path in ("/", "") else path.lstrip("/")
+    target = (webgl_dir / rel).resolve()
+    if not target.is_relative_to(webgl_dir.resolve()) or not target.is_file():
+        return None
+    headers = {"Cache-Control": "no-store"} if rel == "index.html" else {}
+    name = target.name
+    if name.endswith(".gz"):
+        headers["Content-Encoding"] = "gzip"
+        name = name[:-3]
+    elif name.endswith(".br"):
+        headers["Content-Encoding"] = "br"
+        name = name[:-3]
+    ext = Path(name).suffix.lower()
+    media = MIME_TYPES.get(ext) or mimetypes.guess_type(name)[0] or "application/octet-stream"
+    return Response(target.read_bytes(), media_type=media, headers=headers)
 
 
 def pairing_key(root):
@@ -31,11 +65,19 @@ class Gateway:
             await send({"type":"websocket.close","code":1008})
             return
         path=scope["path"]
-        if path in ("/","/web") and scope["method"]=="GET":
-            from .web import web_page
-            return await Response(web_page(),media_type="text/html",headers={
-                "Content-Security-Policy":"default-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
-                "Cache-Control":"no-store"})(scope,receive,send)
+        if scope["method"]=="GET" and not path.startswith("/v1/"):
+            if path=="/web":
+                from .web import web_page
+                return await Response(web_page(),media_type="text/html",headers={
+                    "Content-Security-Policy":"default-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
+                    "Cache-Control":"no-store"})(scope,receive,send)
+            if (webgl:=serve_webgl(path)) is not None:
+                return await webgl(scope,receive,send)
+            if path=="/":
+                from .web import web_page
+                return await Response(web_page(),media_type="text/html",headers={
+                    "Content-Security-Policy":"default-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'",
+                    "Cache-Control":"no-store"})(scope,receive,send)
         if not secrets.compare_digest(headers.get(b"authorization",b""),self.expected):
             return await Response(status_code=401)(scope,receive,send)
         if path=="/v1/paired" and scope["method"]=="GET":

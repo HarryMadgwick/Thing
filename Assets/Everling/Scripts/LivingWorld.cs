@@ -102,10 +102,9 @@ public partial class EverlingView
     async Task PaintWall(long id,bool second=false){
         if(second)loadingCompanion=true; else downloading=true;
         try {
-            using var response=await local.GetAsync(Api+"gallery/"+id+"/png",stop.Token);
-            response.EnsureSuccessStatusCode();
-            var bytes=await response.Content.ReadAsByteArrayAsync();
-            if(stop.IsCancellationRequested || !wall) return;
+            var response=await ApiGet(Api+"gallery/"+id+"/png");
+            if(!response.ok || stop.IsCancellationRequested || !wall) return;
+            var bytes=response.bytes;
             var next=new Texture2D(2,2);
             if(!next.LoadImage(bytes)){Destroy(next);return;}
             if(second){

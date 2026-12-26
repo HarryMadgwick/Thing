@@ -42,17 +42,16 @@ public partial class EverlingView
             string path=action;
             if(action=="older") path="gallery?before="+works[works.Length-1].seq;
             if(action=="backup"){
-                using var body=new StringContent("{}",Encoding.UTF8,"application/json");
-                using var response=await local.PostAsync(Api+"backup",body,stop.Token);
-                if((int)response.StatusCode==429){message="Please wait 15 seconds between backups.";return;}
-                response.EnsureSuccessStatusCode();
-                message="Saved in Data/backups  "+JsonUtility.FromJson<CopyResult>(await response.Content.ReadAsStringAsync()).filename;
+                var response=await ApiPost(Api+"backup","{}");
+                if(response.status==429){message="Please wait 15 seconds between backups.";return;}
+                if(!response.ok)throw new Exception("Backup failed");
+                message="Saved in Data/backups  "+JsonUtility.FromJson<CopyResult>(response.text).filename;
                 return;
             }
             if(work!=null) path="gallery/"+work.seq+"/"+action;
-            using var result=await local.GetAsync(Api+path,stop.Token);
-            result.EnsureSuccessStatusCode();
-            var bytes=await result.Content.ReadAsByteArrayAsync();
+            var result=await ApiGet(Api+path);
+            if(!result.ok)throw new Exception("Request failed");
+            var bytes=result.bytes;
             if(stop.IsCancellationRequested) return;
             message="";
             switch(action) {

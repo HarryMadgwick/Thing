@@ -40,6 +40,9 @@ public partial class EverlingView
 
     async Task StartPortable(bool manual=false)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        await Task.CompletedTask;
+#else
         if(Remote || (Application.isEditor && !manual)) return;
         bootError="";
         try {
@@ -64,6 +67,7 @@ public partial class EverlingView
             await Task.Delay(2800);
             if(process.HasExited && !online) bootError="See Data/editor-server.log";
         } catch(Exception e) {bootError=e.Message;}
+#endif
     }
 
     void PrepareIsland()

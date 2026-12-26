@@ -57,11 +57,9 @@ public partial class EverlingView
     async Task PollRemote(){
         while(!stop.IsCancellationRequested){
             try{
-                using var timeout=System.Threading.CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
-                timeout.CancelAfter(6000);
-                using var result=await local.GetAsync(Api+"state",timeout.Token);
-                result.EnsureSuccessStatusCode();
-                var json=await result.Content.ReadAsStringAsync();
+                var result=await ApiGet(Api+"state");
+                if(!result.ok)throw new InvalidDataException();
+                var json=result.text;
                 var state=JsonUtility.FromJson<Life>(json);
                 if(state?.island==null)throw new InvalidDataException();
                 incoming="{\"version\":1,\"state\":"+json+"}";
