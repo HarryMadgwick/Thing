@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "wave",
+        "hug"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "section": {
+      "minimum": 0,
+      "title": "Section",
+      "type": "integer"
+    },
+    "x": {
+      "maximum": 60,
+      "minimum": -60,
+      "title": "X",
+      "type": "number"
+    },
+    "z": {
+      "maximum": 60,
+      "minimum": -60,
+      "title": "Z",
+      "type": "number"
+    }
+  },
+  "required": [
+    "action",
+    "section",
+    "x",
+    "z"
+  ],
+  "title": "Visit",
+  "type": "object"
+}

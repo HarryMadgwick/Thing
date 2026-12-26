@@ -1,0 +1,37 @@
+{
+  "radius": 15,
+  "nodes": [
+    {"id":"clearing","x":0,"z":0,"links":["cottage","garden","pond","shore","grove"]},
+    {"id":"cottage","x":-2.65,"z":1.85,"links":["clearing","garden","hall","orchard"]},
+    {"id":"garden","x":-2.8,"z":-1.25,"links":["cottage","clearing","shore","path"]},
+    {"id":"shore","x":0,"z":-3,"links":["garden","clearing","pond","path","lagoon","beach"]},
+    {"id":"pond","x":2.8,"z":-1.4,"links":["shore","clearing","grove","lagoon"]},
+    {"id":"grove","x":2.35,"z":2.4,"links":["pond","clearing","ridge","pinewood"]},
+    {"id":"hall","x":-3,"z":4.85,"links":["cottage","hearth","kitchen","studio"]},
+    {"id":"hearth","x":-3,"z":7.05,"links":["hall","bedroom","studio","mural"]},
+    {"id":"kitchen","x":-5.45,"z":4.85,"links":["hall","bedroom"]},
+    {"id":"bedroom","x":-5.5,"z":7.15,"links":["hearth","kitchen"]},
+    {"id":"studio","x":-0.4,"z":6,"links":["hall","hearth"]},
+    {"id":"mural","x":-3,"z":8.1,"links":["hearth"]},
+    {"id":"orchard","x":-8.7,"z":1.85,"links":["cottage","willows","trail"]},
+    {"id":"willows","x":-9,"z":6.25,"links":["orchard"]},
+    {"id":"trail","x":-8,"z":-4,"links":["orchard","path","bluff"]},
+    {"id":"path","x":-3.4,"z":-4,"links":["trail","garden","shore","bluff"]},
+    {"id":"bluff","x":-5.8,"z":-8.3,"links":["path","trail","beach"]},
+    {"id":"beach","x":0,"z":-10,"links":["bluff","shore","lagoon","pier"]},
+    {"id":"pier","x":0,"z":-14.65,"links":["beach"]},
+    {"id":"lagoon","x":5.6,"z":-5.9,"links":["beach","shore","pond","headland"]},
+    {"id":"headland","x":9.5,"z":-1,"links":["lagoon","pinewood"]},
+    {"id":"pinewood","x":7.7,"z":4.6,"links":["headland","grove","ridge"]},
+    {"id":"ridge","x":3.7,"z":9.1,"links":["pinewood","grove"]}
+  ],
+  "trees":[
+    {"id":"willows","x":-10.15,"z":6.6},
+    {"id":"orchard","x":-10.2,"z":1.9},
+    {"id":"trail","x":-9.6,"z":-4.5},
+    {"id":"pinewood","x":8.8,"z":5.6},
+    {"id":"ridge","x":3.55,"z":10.7},
+    {"id":"headland","x":11,"z":-0.9}
+  ]
+}
+

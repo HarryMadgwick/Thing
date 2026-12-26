@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "identity": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Identity",
+      "type": "string"
+    },
+    "gift_count": {
+      "minimum": 0,
+      "title": "Gift Count",
+      "type": "integer"
+    },
+    "amount": {
+      "maximum": 999999,
+      "minimum": 1,
+      "title": "Amount",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "identity",
+    "gift_count",
+    "amount"
+  ],
+  "title": "Gift",
+  "type": "object"
+}

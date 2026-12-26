@@ -1,0 +1,1087 @@
+{
+  "$defs": {
+    "Advice": {
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/Proposal"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "running": {
+          "default": false,
+          "title": "Running",
+          "type": "boolean"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request",
+        "label"
+      ],
+      "title": "Advice",
+      "type": "object"
+    },
+    "Episode": {
+      "properties": {
+        "seq": {
+          "title": "Seq",
+          "type": "integer"
+        },
+        "activity": {
+          "title": "Activity",
+          "type": "string"
+        },
+        "place": {
+          "title": "Place",
+          "type": "string"
+        },
+        "feeling": {
+          "title": "Feeling",
+          "type": "string"
+        },
+        "benefit": {
+          "title": "Benefit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seq",
+        "activity",
+        "place",
+        "feeling",
+        "benefit"
+      ],
+      "title": "Episode",
+      "type": "object"
+    },
+    "Homestead": {
+      "properties": {
+        "trees": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "title": "Trees",
+          "type": "array"
+        },
+        "structures": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Structures",
+          "type": "array"
+        },
+        "blooms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blooms",
+          "type": "array"
+        },
+        "workshop": {
+          "$ref": "#/$defs/Workshop"
+        },
+        "pot": {
+          "default": "kitchen",
+          "title": "Pot",
+          "type": "string"
+        },
+        "lantern": {
+          "default": "hearth",
+          "title": "Lantern",
+          "type": "string"
+        },
+        "item": {
+          "default": "flowerpot",
+          "title": "Item",
+          "type": "string"
+        },
+        "moving_to": {
+          "default": "",
+          "title": "Moving To",
+          "type": "string"
+        },
+        "mural": {
+          "default": 0,
+          "title": "Mural",
+          "type": "integer"
+        },
+        "companion_picture": {
+          "default": 0,
+          "title": "Companion Picture",
+          "type": "integer"
+        },
+        "painting": {
+          "default": 0,
+          "title": "Painting",
+          "type": "integer"
+        },
+        "changes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Changes",
+          "type": "array"
+        },
+        "next_move": {
+          "default": 0,
+          "title": "Next Move",
+          "type": "integer"
+        },
+        "next_mural": {
+          "default": 0,
+          "title": "Next Mural",
+          "type": "integer"
+        },
+        "next_project": {
+          "default": 0,
+          "title": "Next Project",
+          "type": "integer"
+        },
+        "project": {
+          "default": "",
+          "title": "Project",
+          "type": "string"
+        },
+        "intention": {
+          "default": "",
+          "title": "Intention",
+          "type": "string"
+        },
+        "preferred": {
+          "default": "",
+          "title": "Preferred",
+          "type": "string"
+        },
+        "visits": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Visits",
+          "type": "object"
+        },
+        "memories": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Memories",
+          "type": "object"
+        },
+        "surprise": {
+          "default": "",
+          "title": "Surprise",
+          "type": "string"
+        },
+        "surprise_until": {
+          "default": 0,
+          "title": "Surprise Until",
+          "type": "integer"
+        }
+      },
+      "title": "Homestead",
+      "type": "object"
+    },
+    "Household": {
+      "properties": {
+        "planned": {
+          "default": false,
+          "title": "Planned",
+          "type": "boolean"
+        },
+        "requested_rooms": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Requested Rooms",
+          "type": "integer"
+        },
+        "land": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Land",
+          "type": "integer"
+        },
+        "rooms": {
+          "default": 0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Rooms",
+          "type": "integer"
+        },
+        "bed": {
+          "default": false,
+          "title": "Bed",
+          "type": "boolean"
+        },
+        "hatch_at": {
+          "default": 0,
+          "title": "Hatch At",
+          "type": "integer"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "activity": {
+          "default": "",
+          "title": "Activity",
+          "type": "string"
+        },
+        "place": {
+          "default": "nest",
+          "title": "Place",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "x": {
+          "default": -2.95,
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "default": 11.4,
+          "title": "Z",
+          "type": "number"
+        },
+        "energy": {
+          "default": 90,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Energy",
+          "type": "number"
+        },
+        "hunger": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Hunger",
+          "type": "number"
+        },
+        "until": {
+          "default": 0,
+          "title": "Until",
+          "type": "integer"
+        },
+        "bond": {
+          "default": 0,
+          "title": "Bond",
+          "type": "integer"
+        },
+        "last_game": {
+          "default": 0,
+          "title": "Last Game",
+          "type": "integer"
+        },
+        "met": {
+          "default": false,
+          "title": "Met",
+          "type": "boolean"
+        }
+      },
+      "title": "Household",
+      "type": "object"
+    },
+    "Island": {
+      "properties": {
+        "bridges": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Bridges",
+          "type": "integer"
+        },
+        "last_bridge": {
+          "default": 0,
+          "title": "Last Bridge",
+          "type": "integer"
+        },
+        "snowballs": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Snowballs",
+          "type": "integer"
+        },
+        "snowmen": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Snowmen",
+          "type": "integer"
+        },
+        "fish": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fish",
+          "type": "integer"
+        },
+        "last_fish": {
+          "default": 0,
+          "title": "Last Fish",
+          "type": "integer"
+        },
+        "charted": {
+          "default": 0,
+          "title": "Charted",
+          "type": "integer"
+        },
+        "markers": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Markers",
+          "type": "array"
+        },
+        "oven": {
+          "default": false,
+          "title": "Oven",
+          "type": "boolean"
+        },
+        "loaves": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Loaves",
+          "type": "integer"
+        },
+        "last_bake": {
+          "default": 0,
+          "title": "Last Bake",
+          "type": "integer"
+        },
+        "swims": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Swims",
+          "type": "integer"
+        },
+        "last_swim": {
+          "default": 0,
+          "title": "Last Swim",
+          "type": "integer"
+        },
+        "swings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Swings",
+          "type": "integer"
+        },
+        "last_swing": {
+          "default": 0,
+          "title": "Last Swing",
+          "type": "integer"
+        },
+        "stargazed": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Stargazed",
+          "type": "integer"
+        },
+        "last_stars": {
+          "default": 0,
+          "title": "Last Stars",
+          "type": "integer"
+        },
+        "greeted": {
+          "default": 0,
+          "title": "Greeted",
+          "type": "integer"
+        },
+        "day": {
+          "default": 1,
+          "title": "Day",
+          "type": "integer"
+        },
+        "minute": {
+          "default": 480,
+          "title": "Minute",
+          "type": "integer"
+        },
+        "season": {
+          "default": "Spring",
+          "title": "Season",
+          "type": "string"
+        },
+        "weather": {
+          "default": "Clear",
+          "title": "Weather",
+          "type": "string"
+        },
+        "seeds": {
+          "default": 2,
+          "maximum": 12,
+          "minimum": 0,
+          "title": "Seeds",
+          "type": "integer"
+        },
+        "food": {
+          "default": 2,
+          "maximum": 18,
+          "minimum": 0,
+          "title": "Food",
+          "type": "integer"
+        },
+        "wood": {
+          "default": 0,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Wood",
+          "type": "integer"
+        },
+        "growth": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Growth",
+          "type": "integer"
+        },
+        "moisture": {
+          "default": 0,
+          "maximum": 180,
+          "minimum": 0,
+          "title": "Moisture",
+          "type": "integer"
+        },
+        "harvests": {
+          "default": 0,
+          "title": "Harvests",
+          "type": "integer"
+        },
+        "berries": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Berries",
+          "type": "integer"
+        },
+        "berry_picks": {
+          "default": 0,
+          "title": "Berry Picks",
+          "type": "integer"
+        },
+        "voyages": {
+          "default": 0,
+          "title": "Voyages",
+          "type": "integer"
+        },
+        "last_sail": {
+          "default": 0,
+          "title": "Last Sail",
+          "type": "integer"
+        },
+        "last_watch": {
+          "default": 0,
+          "title": "Last Watch",
+          "type": "integer"
+        },
+        "sewing": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Sewing",
+          "type": "string"
+        },
+        "sewn": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Sewn",
+          "type": "array"
+        },
+        "blanket": {
+          "default": false,
+          "title": "Blanket",
+          "type": "boolean"
+        },
+        "last_sewn": {
+          "default": 0,
+          "title": "Last Sewn",
+          "type": "integer"
+        },
+        "bench": {
+          "default": false,
+          "title": "Bench",
+          "type": "boolean"
+        },
+        "last_change": {
+          "default": "",
+          "title": "Last Change",
+          "type": "string"
+        },
+        "completed": {
+          "default": 0,
+          "title": "Completed",
+          "type": "integer"
+        },
+        "last_work": {
+          "default": 0,
+          "title": "Last Work",
+          "type": "integer"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "medium": {
+          "default": "",
+          "title": "Medium",
+          "type": "string"
+        },
+        "work": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work"
+        }
+      },
+      "title": "Island",
+      "type": "object"
+    },
+    "Mind": {
+      "properties": {
+        "mood": {
+          "default": "sleepy",
+          "title": "Mood",
+          "type": "string"
+        },
+        "goal": {
+          "default": "Discover the island",
+          "title": "Goal",
+          "type": "string"
+        },
+        "reflection": {
+          "default": "",
+          "title": "Reflection",
+          "type": "string"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline"
+        },
+        "preferences": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Preferences",
+          "type": "object"
+        },
+        "practice": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Practice",
+          "type": "object"
+        },
+        "episodes": {
+          "items": {
+            "$ref": "#/$defs/Episode"
+          },
+          "maxItems": 12,
+          "title": "Episodes",
+          "type": "array"
+        },
+        "discoveries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Discoveries",
+          "type": "array"
+        },
+        "focus": {
+          "default": "",
+          "title": "Focus",
+          "type": "string"
+        },
+        "target": {
+          "default": 0,
+          "title": "Target",
+          "type": "integer"
+        },
+        "ambitions_met": {
+          "default": 0,
+          "title": "Ambitions Met",
+          "type": "integer"
+        },
+        "exchanges_seen": {
+          "default": 0,
+          "title": "Exchanges Seen",
+          "type": "integer"
+        }
+      },
+      "title": "Mind",
+      "type": "object"
+    },
+    "Proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 32,
+          "title": "Action",
+          "type": "string"
+        },
+        "item": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Item",
+          "type": "string"
+        },
+        "place": {
+          "default": "",
+          "maxLength": 32,
+          "title": "Place",
+          "type": "string"
+        },
+        "reason": {
+          "default": "none",
+          "enum": [
+            "dry",
+            "comfort",
+            "resources",
+            "creative",
+            "none"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    },
+    "Purse": {
+      "properties": {
+        "gift_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gift Count",
+          "type": "integer"
+        },
+        "chimes_hung": {
+          "default": false,
+          "title": "Chimes Hung",
+          "type": "boolean"
+        },
+        "expansions": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Expansions",
+          "type": "integer"
+        },
+        "coins": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Coins",
+          "type": "integer"
+        },
+        "paid_day": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Paid Day",
+          "type": "integer"
+        },
+        "spent": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Spent",
+          "type": "integer"
+        },
+        "goal": {
+          "default": "",
+          "title": "Goal",
+          "type": "string"
+        },
+        "plan": {
+          "default": "",
+          "title": "Plan",
+          "type": "string"
+        },
+        "owned": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Owned",
+          "type": "array"
+        },
+        "ledger": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Ledger",
+          "type": "array"
+        },
+        "saved_days": {
+          "default": 0,
+          "title": "Saved Days",
+          "type": "integer"
+        },
+        "reserve": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Reserve",
+          "type": "integer"
+        }
+      },
+      "title": "Purse",
+      "type": "object"
+    },
+    "Spot": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        },
+        "yaw": {
+          "default": 0,
+          "title": "Yaw",
+          "type": "number"
+        },
+        "size": {
+          "default": 1,
+          "title": "Size",
+          "type": "number"
+        },
+        "height": {
+          "default": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "water": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Water",
+          "type": "integer"
+        },
+        "near": {
+          "default": "clearing",
+          "title": "Near",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "z"
+      ],
+      "title": "Spot",
+      "type": "object"
+    },
+    "Workshop": {
+      "properties": {
+        "sheltered": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sheltered",
+          "type": "array"
+        },
+        "furniture": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "title": "Furniture",
+          "type": "array"
+        },
+        "earth": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "title": "Earth",
+          "type": "array"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "title": "Parts",
+          "type": "array"
+        },
+        "pending": {
+          "items": {
+            "$ref": "#/$defs/Spot"
+          },
+          "title": "Pending",
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Spot"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cargo": {
+          "default": "",
+          "title": "Cargo",
+          "type": "string"
+        },
+        "moves": {
+          "default": 0,
+          "title": "Moves",
+          "type": "integer"
+        },
+        "edits": {
+          "default": 0,
+          "title": "Edits",
+          "type": "integer"
+        },
+        "due": {
+          "default": 0,
+          "title": "Due",
+          "type": "integer"
+        },
+        "revision": {
+          "default": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "requests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requests",
+          "type": "array"
+        },
+        "fulfilled": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Fulfilled",
+          "type": "object"
+        },
+        "topics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "next_note": {
+          "default": 0,
+          "title": "Next Note",
+          "type": "integer"
+        },
+        "next_inspiration": {
+          "default": 0,
+          "title": "Next Inspiration",
+          "type": "integer"
+        },
+        "batches": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Batches",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        }
+      },
+      "title": "Workshop",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "advice": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Advice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "advice_result": {
+      "default": "",
+      "title": "Advice Result",
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/Household"
+    },
+    "purse": {
+      "$ref": "#/$defs/Purse"
+    },
+    "home": {
+      "$ref": "#/$defs/Homestead"
+    },
+    "island": {
+      "$ref": "#/$defs/Island"
+    },
+    "mind": {
+      "$ref": "#/$defs/Mind"
+    },
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "identity": {
+      "title": "Identity",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "name": {
+      "default": "",
+      "title": "Name",
+      "type": "string"
+    },
+    "seq": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "action": {
+      "default": "hatch",
+      "title": "Action",
+      "type": "string"
+    },
+    "remaining": {
+      "default": 8,
+      "minimum": 0,
+      "title": "Remaining",
+      "type": "integer"
+    },
+    "x": {
+      "default": 0,
+      "title": "X",
+      "type": "number"
+    },
+    "z": {
+      "default": 0,
+      "title": "Z",
+      "type": "number"
+    },
+    "destination": {
+      "default": "clearing",
+      "title": "Destination",
+      "type": "string"
+    },
+    "section": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Section",
+      "type": "integer"
+    },
+    "trail": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Trail",
+      "type": "integer"
+    },
+    "crossing": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Crossing"
+    },
+    "last_trip": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Last Trip",
+      "type": "integer"
+    },
+    "route": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Route",
+      "type": "array"
+    },
+    "waypoints": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Waypoints",
+      "type": "array"
+    },
+    "target_x": {
+      "default": 0,
+      "title": "Target X",
+      "type": "number"
+    },
+    "target_z": {
+      "default": 0,
+      "title": "Target Z",
+      "type": "number"
+    },
+    "needs": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Needs",
+      "type": "object"
+    }
+  },
+  "title": "State",
+  "type": "object"
+}
