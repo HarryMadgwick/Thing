@@ -82,7 +82,7 @@ class StreamManager:
         bins = {
             "ffmpeg": shutil.which("ffmpeg") or "",
             "xvfb": shutil.which("Xvfb") or "",
-            "browser": shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome") or "",
+            "browser": shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser") or "",
         }
         missing = [k for k, v in bins.items() if not v]
         return bins, missing
